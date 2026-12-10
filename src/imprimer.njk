@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+title: Version à imprimer
+permalink: /imprimer/
+corps: impression
+---
+<div class="pour-ecran relay"><div><h1>La notice complète</h1><p>Imprimez cette page, ou choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.</p></div><button class="btn btn-teal" type="button" onclick="print()">Imprimer</button></div>
+<div class="couverture"><img src="/assets/logo-bic.jpg" alt="Montpellier BIC" width="300" height="129"><p class="h1">Montpellier Business Plan</p><p>Notice d'utilisation. {{ site.version }}.</p></div>
+{% for t in themes %}{% set liste = collections.chapitres | duTheme(t.id) %}
+<p class="theme-titre">{% if t.picto %}<img src="{{ t.picto }}" alt="" width="34" height="34">{% endif %}{{ t.nom }}</p>
+{% for c in liste %}<article class="chapitre"><h1>{{ c.data.title }}</h1><div class="texte">{{ c | rendu | safe }}</div></article>{% endfor %}
+{% endfor %}
+{% for c in collections.chapitres | duTheme("conclusion") %}<article class="chapitre"><h1>{{ c.data.title }}</h1><div class="texte">{{ c | rendu | safe }}</div></article>{% endfor %}

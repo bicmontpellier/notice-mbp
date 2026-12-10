@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: themes
+  size: 1
+  alias: themePage
+permalink: "/{{ themePage.id }}/"
+eleventyComputed:
+  title: "{{ themePage.nom }}"
+  resume: "{{ themePage.resume }}"
+---
+<section class="view">
+  <div class="page-head"><span class="crumb"><a href="/">Accueil</a> / {{ themePage.nom }}</span>
+    <div class="titre">{% if themePage.picto %}<img src="{{ themePage.picto }}" alt="" width="52" height="52">{% endif %}<h1>{{ themePage.nom }}</h1></div>
+    <p>{{ themePage.resume }}</p></div>
+  <div class="grid2">
+    {% for c in collections.chapitres | duTheme(themePage.id) %}
+    <article class="card"><h3><a href="{{ c.url }}">{{ c.data.title }}</a></h3><p>{{ c.data.resume }}</p>
+      {% set parties = c | rendu | sections %}{% if parties.length %}<ul>{% for p in parties %}<li><a href="{{ c.url }}#{{ p.id }}">{{ p.titre }}</a></li>{% endfor %}</ul>{% endif %}
+      {% if c.data.consultatif %}<span><span class="pill">Consultative</span></span>{% endif %}</article>
+    {% endfor %}
+  </div>
+</section>

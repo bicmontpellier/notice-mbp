@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+---
+{% set t = themes | parId(theme) %}
+{% set i = collections.chapitres | rang(page.url) %}
+{% set avant = collections.chapitres[i - 1] %}
+{% set apres = collections.chapitres[i + 1] %}
+{% set parties = content | sections %}
+<div class="lecture">
+  <nav class="sommaire" aria-label="Sommaire de la notice">
+    <details class="repli"><summary>Sommaire</summary></details>
+    <div class="liste">{% include "sommaire.njk" %}</div>
+  </nav>
+  <article class="chapitre" id="{{ page.fileSlug }}">
+    <header class="page-head">
+      <span class="crumb"><a href="/">Accueil</a>{% if t %} / <a href="/{{ t.id }}/">{{ t.nom }}</a>{% endif %} / {{ menu or title }}</span>
+      <div class="titre">{% if t.picto %}<img src="{{ t.picto }}" alt="" width="52" height="52">{% endif %}<h1>{{ title }}</h1></div>
+      {% if consultatif %}<span><span class="pill">Rubrique consultative : rien à saisir</span></span>{% endif %}
+    </header>
+    {% if parties.length > 1 %}<nav class="parties" aria-label="Dans ce chapitre"><b>Dans ce chapitre</b><ul>{% for p in parties %}<li><a href="#{{ p.id }}">{{ p.titre }}</a></li>{% endfor %}</ul></nav>{% endif %}
+    <div class="texte">
+{{ content | safe }}
+    </div>
+    <nav class="suite" aria-label="Chapitres voisins">
+      {% if i > 0 %}<a href="{{ avant.url }}"><small>← Chapitre précédent</small>{{ avant.data.title }}</a>{% else %}<span></span>{% endif %}
+      {% if apres %}<a class="apres" href="{{ apres.url }}"><small>Chapitre suivant →</small>{{ apres.data.title }}</a>{% endif %}
+    </nav>
+  </article>
+</div>

@@ -1,0 +1,5 @@
+{% for t in themes %}{% set liste = collections.chapitres | duTheme(t.id) %}
+<details name="sommaire"{% if theme == t.id %} open{% endif %}><summary>{% if t.picto %}<img src="{{ t.picto }}" alt="" width="20" height="20">{% else %}<span class="puce" aria-hidden="true">1</span>{% endif %}{{ t.nom }}</summary>
+<ul>{% for c in liste %}<li><a href="{{ c.url }}"{% if c.url == page.url %} aria-current="page"{% endif %}>{{ c.data.menu or c.data.title }}</a></li>{% endfor %}</ul></details>
+{% endfor %}
+{% for c in collections.chapitres | duTheme("conclusion") %}<a class="seul" href="{{ c.url }}"{% if c.url == page.url %} aria-current="page"{% endif %}>{{ c.data.menu or c.data.title }}</a>{% endfor %}

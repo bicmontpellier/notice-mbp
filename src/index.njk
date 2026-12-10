@@ -1,0 +1,54 @@
+---
+layout: layouts/base.njk
+title: Accueil
+permalink: /
+---
+<section class="view" data-view="accueil">
+  <div class="banner"><img src="/assets/banniere.jpg" alt="Illustration : la Halle de l'Innovation sous un graphique de prévisionnel financier" width="1800" height="600"></div>
+  <div class="hero">
+    <div class="hero-main">
+      <span class="box-label">Notice d'utilisation</span>
+      <h1>{{ site.accroche }}</h1>
+      <p>{{ site.introduction }}</p>
+      <div class="actions"><a class="btn btn-teal" href="/creer-un-business-plan/">Créer mon business plan</a><a class="btn btn-ghost" href="/interface/">Découvrir l'interface</a></div>
+    </div>
+    <aside class="ref" aria-label="Comment lire la notice">
+      <span><span class="box-label">Mode d'emploi</span></span>
+      <span class="name">{{ site.lecture_titre }}</span>
+      <p>{{ site.lecture_texte }}</p>
+      <span class="line"><a class="btn btn-line" style="color:inherit" href="/imprimer/">Version à imprimer</a></span>
+    </aside>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><div><h2>Retrouver une rubrique</h2><p>Chaque thématique porte le picto qui la signale dans le logiciel.</p></div></div>
+    <div class="doors">
+      {% for t in themes %}{% if t.picto %}
+      <div class="door"><span class="entete"><img src="{{ t.picto }}" alt="" width="34" height="34"><h3><a href="/{{ t.id }}/">{{ t.nom }}</a></h3></span>
+        <ul class="rubriques">{% for c in collections.chapitres | duTheme(t.id) %}<li><a href="{{ c.url }}">{{ c.data.menu or c.data.title }}</a></li>{% endfor %}</ul></div>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><div><h2>Les questions qui reviennent</h2></div></div>
+    <div class="grid3">
+      {% for q in questions.items %}<article class="card"><h3>{{ q.question }}</h3><p>{{ q.reponse }}</p><a class="more" href="{{ q.lien }}">Lire la réponse →</a></article>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="relay">
+    <div><h2>Prêt à construire votre prévisionnel ?</h2><p>{{ site.logiciel_texte }}</p></div>
+    <div class="actions">{% if site.pdf %}<a class="btn btn-ghost" href="{{ site.pdf }}">Télécharger la notice en PDF</a>{% endif %}<a class="btn btn-teal" href="{{ site.logiciel }}">Ouvrir le logiciel</a></div>
+  </div>
+</section>
+<script>
+// Anciens liens de la notice (une seule page) : #products devient /products/
+(function(){
+  var h=decodeURIComponent(location.hash.slice(1)); if(!h) return;
+  var chap=[{% for c in collections.chapitres %}"{{ c.fileSlug }}"{% if not loop.last %},{% endif %}{% endfor %}],alias={"position-type":"staff"};
+  var c=alias[h]||chap.filter(function(s){return h===s||h.indexOf(s+"-")===0}).sort(function(a,b){return b.length-a.length})[0];
+  if(c) location.replace("{{ '/' | url }}"+c+"/"+(h===c?"":"#"+h));
+})();
+</script>

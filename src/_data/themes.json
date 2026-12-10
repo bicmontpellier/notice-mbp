@@ -1,0 +1,9 @@
+[
+  { "id": "premiers-pas", "nom": "Premiers pas", "picto": "", "resume": "Créer votre compte et votre premier business plan, puis prendre l'interface en main." },
+  { "id": "operations", "nom": "Opérations", "picto": "/assets/ico/operations.webp", "resume": "Ce que vous vendez, ce que vous achetez, et les flux de trésorerie qui en découlent." },
+  { "id": "ressources", "nom": "Gestion des Ressources", "picto": "/assets/ico/ressources.webp", "resume": "Le personnel et les frais généraux, répartis par département." },
+  { "id": "planification", "nom": "Planification et Investissements", "picto": "/assets/ico/planification.webp", "resume": "Les investissements, leur amortissement, les emprunts et le plan de financement." },
+  { "id": "comptable", "nom": "Analyse Comptable", "picto": "/assets/ico/comptable.webp", "resume": "Le compte de résultat, la TVA, l'impôt et la reprise des exercices antérieurs." },
+  { "id": "financier", "nom": "Suivi Financier", "picto": "/assets/ico/financier.webp", "resume": "Le dashboard, la trésorerie, le cash flow et le besoin en fonds de roulement." },
+  { "id": "redactionnelle", "nom": "Partie rédactionnelle", "picto": "/assets/ico/redactionnelle.webp", "resume": "Le Business Model Canvas et le business plan rédactionnel." }
+]

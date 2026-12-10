@@ -1,0 +1,79 @@
+# Configuration de l'interface d'administration (Sveltia CMS)
+# Connexion : « Sign In Using Access Token » avec une clé fine-grained personnelle (jamais « Sign In with GitHub »).
+backend:
+  name: github
+  repo: bicmontpellier/notice-mbp
+  branch: main
+  commit_messages:
+    create: "Ajout : {{slug}}"
+    update: "Mise à jour : {{slug}}"
+    delete: "Suppression : {{slug}}"
+    uploadMedia: "Fichier ajouté : {{path}}"
+    deleteMedia: "Fichier supprimé : {{path}}"
+
+site_url: https://bicmontpellier.github.io/notice-mbp/
+display_url: https://bicmontpellier.github.io/notice-mbp/
+locale: fr
+
+media_folder: src/fichiers
+public_folder: /fichiers
+
+collections:
+  - name: chapitres
+    label: Chapitres
+    label_singular: Chapitre
+    description: "Un chapitre par rubrique du logiciel. L'adresse de la page est le nom du fichier : ne le changez pas, les liens d'aide du logiciel s'appuient dessus."
+    folder: src/chapitres
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: [ordre, title]
+    summary: "{{ordre}} · {{title}}"
+    fields:
+      - { name: title, label: Titre, widget: string }
+      - { name: menu, label: "Nom court (sommaire)", widget: string }
+      - name: theme
+        label: Thématique
+        widget: select
+        options:
+          - { value: premiers-pas, label: Premiers pas }
+          - { value: operations, label: Opérations }
+          - { value: ressources, label: Gestion des Ressources }
+          - { value: planification, label: Planification et Investissements }
+          - { value: comptable, label: Analyse Comptable }
+          - { value: financier, label: Suivi Financier }
+          - { value: redactionnelle, label: Partie rédactionnelle }
+          - { value: conclusion, label: "Conclusion (hors sommaire)" }
+      - { name: ordre, label: "Ordre", widget: number, value_type: int, hint: "De 10 en 10, dans l'ordre du logiciel." }
+      - { name: resume, label: Résumé, widget: string, hint: "Une phrase, affichée sur la page de la thématique." }
+      - { name: consultatif, label: "Rubrique consultative (rien à saisir)", widget: boolean, default: false }
+      - { name: body, label: Texte, widget: markdown, hint: "Encadré : une citation qui commence par NB ou Important en gras. Capture : une image seule sur sa ligne, avec pour texte alternatif « Capture 3.1 : légende »." }
+
+  - name: reglages
+    label: Réglages
+    files:
+      - name: site
+        label: "Accueil et version"
+        file: src/_data/site.json
+        fields:
+          - { name: titre, label: "Titre du site", widget: string }
+          - { name: version, label: "Version de la notice", widget: string }
+          - { name: accroche, label: "Titre de l'accueil", widget: string }
+          - { name: introduction, label: "Texte de l'accueil", widget: text }
+          - { name: logiciel, label: "Adresse du logiciel", widget: string }
+          - { name: logiciel_texte, label: "Présentation du logiciel", widget: text }
+          - { name: lecture_titre, label: "Titre de l'encadré violet", widget: string }
+          - { name: lecture_texte, label: "Texte de l'encadré violet", widget: text }
+          - { name: pdf, label: "PDF de la notice papier (facultatif)", widget: file, required: false, hint: "S'il est renseigné, le bouton de l'accueil propose de le télécharger." }
+      - name: questions
+        label: "Les questions qui reviennent"
+        file: src/_data/questions.json
+        fields:
+          - name: items
+            label: Questions
+            label_singular: Question
+            widget: list
+            summary: "{{fields.question}}"
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: reponse, label: "Réponse courte", widget: string }
+              - { name: lien, label: "Lien vers le chapitre", widget: string, hint: "Par exemple /treasury/ ou /treasury/#treasury-les-encaissements" }

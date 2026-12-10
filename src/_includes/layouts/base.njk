@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if title and page.url != "/" %}{{ title }} · {% endif %}{{ site.titre }}</title>
+<meta name="description" content="{{ resume or description or site.introduction }}">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/mbp.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%236a3cc4'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='18' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+</head>
+<body{% if corps %} class="{{ corps }}"{% endif %}>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Accueil, {{ site.titre }}">
+      <img src="/assets/logo-bic.jpg" alt="Montpellier BIC" width="98" height="42">
+      <span><span class="mark">NOTICE MBP<span>.</span></span><small>Montpellier Business Plan</small></span>
+    </a>
+    <span class="spacer"></span>
+    <div class="cherche" role="search">
+      <input type="search" id="q" placeholder="Rechercher dans la notice" aria-label="Rechercher dans la notice" autocomplete="off" aria-controls="resultats">
+      <div class="resultats" id="resultats" hidden></div>
+    </div>
+    <a class="btn btn-alert" href="{{ site.logiciel }}">Ouvrir le logiciel</a>
+  </div>
+  <nav class="main" aria-label="Menu principal"><div class="wrap">
+    <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Accueil</a>
+    {%- for t in themes %}
+    <a href="/{{ t.id }}/"{% if theme == t.id or themePage.id == t.id %} aria-current="page"{% endif %}>{{ t.nom }}</a>
+    {%- endfor %}
+  </div></nav>
+</header>
+<main class="wrap" id="contenu">
+{{ content | safe }}
+</main>
+<footer><div class="wrap">
+  <div><h3>{{ site.titre }}</h3><p>{{ site.logiciel_texte }}</p><p>Notice d'utilisation. {{ site.version }}.</p></div>
+  <div><h3>Le logiciel</h3><ul><li><a href="{{ site.logiciel }}">montpellier-business-plan.com</a></li><li><a href="{{ site.logiciel }}/terms">Conditions générales</a></li><li><a href="https://www.bic-montpellier.com/fr">Montpellier BIC</a></li></ul></div>
+  <div><h3>La notice</h3><ul><li><a href="/imprimer/">Version à imprimer</a></li><li><a href="/mentions-legales/">Mentions légales</a></li></ul></div>
+</div></footer>
+<dialog class="loupe" id="loupe" aria-label="Capture agrandie"><button class="loupe-x" type="button" aria-label="Fermer">×</button><img src="data:," alt=""><p></p></dialog>
+<script>window.NOTICE={index:"{{ '/recherche.json' | url }}",racine:"{{ '/' | url }}"};</script>
+<script src="/assets/notice.js"></script>
+</body>
+</html>

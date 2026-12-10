@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "question": "Pourquoi ma trésorerie est-elle négative ?", "reponse": "Le plus souvent, l'entreprise n'a pas encore été financée : capital, comptes courants, emprunts restent à saisir.", "lien": "/treasury/#treasury-pourquoi-votre-tresorerie-est-negative-la-premie" },
+    { "question": "Où saisir une levée de fonds ?", "reponse": "Entièrement au capital, dans la rubrique Trésorerie.", "lien": "/treasury/#treasury-les-encaissements" },
+    { "question": "Et un prêt d'honneur ?", "reponse": "Ce n'est pas un emprunt de la société : il passe par le capital ou le compte courant d'associés.", "lien": "/loans/" },
+    { "question": "Comment simuler un abonnement ?", "reponse": "Avec la facturation récurrente : fréquence, première occurrence, durée et attrition.", "lien": "/products/#products-la-facturation-recurrente" },
+    { "question": "Quand suis-je remboursé du CIR ?", "reponse": "Au mois que vous choisissez dans la rubrique Impôt sur les Sociétés, sous conditions.", "lien": "/corporate-tax/#corporate-tax-purger-un-credit-d-impot" },
+    { "question": "Comment comparer deux scénarios ?", "reponse": "Dupliquez votre business plan de référence et ne modifiez que les variables concernées.", "lien": "/interface/#interface-la-zone-de-navigation-et-de-parametrage" }
+  ]
+}
